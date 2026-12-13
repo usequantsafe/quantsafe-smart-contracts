@@ -391,10 +391,14 @@ pub mod quantsafe {
     /// Closes a staged operation and returns its rent to the stager.
     pub fn cancel_op(ctx: Context<CancelOp>) -> Result<()> {
         let pending = ctx.accounts.pending.load()?;
+        let len = usize::from(pending.payload_len);
+        let envelope = OpEnvelope::try_from_slice(&pending.payload[..len])
+            .map_err(|_| error!(QuantSafeError::MalformedOperation))?;
         emit!(OpCancelled {
             vault: pending.vault,
             stager: pending.stager,
             nonce: pending.nonce,
+            kind: envelope.op.kind(),
             timestamp: now()?,
         });
         Ok(())

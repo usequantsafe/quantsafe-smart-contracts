@@ -98,6 +98,7 @@ pub struct OpCancelled {
     pub vault: Pubkey,
     pub stager: Pubkey,
     pub nonce: u64,
+    pub kind: OpKind,
     pub timestamp: i64,
 }
 
