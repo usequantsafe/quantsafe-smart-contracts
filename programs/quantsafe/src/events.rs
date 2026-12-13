@@ -101,6 +101,18 @@ pub struct OpCancelled {
     pub timestamp: i64,
 }
 
+/// A signature chunk was written to a staged operation. Indexers can track
+/// upload progress and know when both chunks are ready.
+#[event]
+pub struct SignatureWritten {
+    pub vault: Pubkey,
+    pub stager: Pubkey,
+    pub nonce: u64,
+    pub chunk: u8,
+    pub chunks_complete: bool,
+    pub timestamp: i64,
+}
+
 /// A signed vault operation was executed. `nonce` is the nonce it consumed.
 #[event]
 pub struct VaultOpExecuted {

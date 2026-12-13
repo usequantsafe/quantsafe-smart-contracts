@@ -377,6 +377,14 @@ pub mod quantsafe {
         let start = usize::from(chunk) * SIG_CHUNK_LEN;
         pending.signature[start..start + SIG_CHUNK_LEN].copy_from_slice(&data);
         pending.sig_chunks |= 1 << chunk;
+        emit!(SignatureWritten {
+            vault: pending.vault,
+            stager: pending.stager,
+            nonce: pending.nonce,
+            chunk,
+            chunks_complete: pending.sig_chunks == SIG_CHUNKS_COMPLETE,
+            timestamp: now()?,
+        });
         Ok(())
     }
 
