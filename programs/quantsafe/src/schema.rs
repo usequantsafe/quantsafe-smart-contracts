@@ -319,6 +319,11 @@ pub fn validate_handle(handle: &str) -> Result<()> {
         bytes.iter().all(|&b| alnum(b) || b == b'-' || b == b'_'),
         QuantSafeError::InvalidHandle
     );
+    let sep = |b: u8| b == b'-' || b == b'_';
+    require!(
+        !bytes.windows(2).any(|w| sep(w[0]) && sep(w[1])),
+        QuantSafeError::InvalidHandle
+    );
     require!(
         alnum(bytes[0]) && alnum(bytes[bytes.len() - 1]),
         QuantSafeError::InvalidHandle
@@ -352,6 +357,10 @@ mod tests {
             "abc-",
             "_abc",
             "abc_",
+            "a--b",
+            "a__b",
+            "a-_b",
+            "a_-b",
             "a.b",
             "alice.quantsafe",
             "a b",
